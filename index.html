@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoStyle - Loja Sustentável</title>
+    <style>
+        /* Novas cores - tema verde/natureza */
+        :root {
+            --cor-primaria: #2e8b57;   /* Verde mar */
+            --cor-secundaria: #8fbc8f; /* Verde claro */
+            --cor-destaque: #ff7f50;   /* Coral */
+            --cor-texto: #2f4f4f;      /* Cinza escuro */
+            --cor-fundo: #f5fffa;      /* Verde muito claro */
+            --cor-borda: #d8f3dc;      /* Verde borda suave */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo::before {
+            content: "🌿";
+            margin-right: 10px;
+        }
+        
+        .carrinho {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        .contador-carrinho {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--cor-destaque);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        /* Banner */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232e8b57"/><path d="M0 0L100 100" stroke="%238fbc8f" stroke-width="2"/><path d="M100 0L0 100" stroke="%238fbc8f" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Produtos */
+        .titulo-secao {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--cor-primaria);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .titulo-secao::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--cor-destaque);
+            border-radius: 2px;
+        }
+        
+        .grade-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .produto {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .produto:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .produto-imagem {
+            height: 200px;
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .produto-info {
+            padding: 20px;
+        }
+        
+        .produto-titulo {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--cor-texto);
+        }
+        
+        .produto-descricao {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .produto-preco {
+            font-weight: bold;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-destaque);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--cor-primaria);
+            transform: scale(1.05);
+        }
+        
+        /* Carrinho de compras */
+        .carrinho-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .carrinho-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cor-borda);
+        }
+        
+        .fechar-carrinho {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--cor-texto);
+        }
+        
+        .carrinho-itens {
+            margin-bottom: 20px;
+        }
+        
+        .carrinho-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+        
+        .carrinho-item-imagem {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .carrinho-item-info {
+            flex-grow: 1;
+        }
+        
+        .carrinho-item-controles {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .quantidade-btn {
+            background: var(--cor-borda);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 3px;
+            cursor: pointer;
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+        
+        .quantidade {
+            margin: 0 10px;
+        }
+        
+        .remover-item {
+            background: none;
+            border: none;
+            color: var(--cor-destaque);
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .carrinho-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            text-align: right;
+            color: var(--cor-primaria);
+        }
+        
+        .finalizar-compra {
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .carrinho-modal {
+                width: 100%;
+            }
+            
+            .grade-produtos {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .banner h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay para o carrinho -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container cabecalho">
+            <div class="logo">EcoStyle</div>
+            <div class="carrinho" id="carrinho-btn">
+                🛒 <span class="contador-carrinho" id="contador-carrinho">0</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <h1>Moda Sustentável e Consciente</h1>
+            <p>Produtos ecológicos com estilo e qualidade</p>
+        </div>
+    </section>
+    
+    <!-- Produtos -->
+    <section class="produtos">
+        <div class="container">
+            <h2 class="titulo-secao">Nossos Produtos</h2>
+            
+            <div class="grade-produtos">
+                <!-- Produto 1 -->
+                <div class="produto">
+                    <div class="produto-imagem">👕</div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">Camiseta Orgânica</h3>
+                        <p class="produto-descricao">Feita com algodão 100% orgânico</p>
+                        <p class="produto-preco">R$ 59,90</p>
+                        <button class="btn adicionar-carrinho" data-id="1" data-nome="Camiseta Orgânica" data-preco="59.90">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 -->
+                <div class="produto">
+                    <div class="produto-imagem">👖</div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">Jeans Sustentável</h3>
+                        <p class="produto-descricao">Produzido com menos água e produtos químicos</p>
+                        <p class="produto-preco">R$ 149,90</p>
+                        <button class="btn adicionar-carrinho" data-id="2" data-nome="Jeans Sustentável" data-preco="149.90">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 -->
+                <div class="produto">
+                    <div class="produto-imagem">👗</div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">Vestido Ecológico</h3>
+                        <p class="produto-descricao">Feito com tecido reciclado</p>
+                        <p class="produto-preco">R$ 99,90</p>
+                        <button class="btn adicionar-carrinho" data-id="3" data-nome="Vestido Ecológico" data-preco="99.90">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                
+                <!-- Produto 4 -->
+                <div class="produto">
+                    <div class="produto-imagem">🧥</div>
+                    <div class="produto-info">
+                        <h3 class="produto-titulo">Jaqueta Reciclada</h3>
+                        <p class="produto-descricao">Produzida a partir de garrafas PET</p>
+                        <p class="produto-preco">R$ 179,90</p>
+                        <button class="btn adicionar-carrinho" data-id="4" data-nome="Jaqueta Reciclada" data-preco="179.90">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Carrinho de Compras -->
+    <div class="carrinho-modal" id="carrinho-modal">
+        <div class="carrinho-cabecalho">
+            <h2>Seu Carrinho</h2>
+            <button class="fechar-carrinho" id="fechar-carrinho">×</button>
+        </div>
+        
+        <div class="carrinho-itens" id="carrinho-itens">
+            <!-- Itens do carrinho serão adicionados aqui via JavaScript -->
+        </div>
+        
+        <div class="carrinho-total" id="carrinho-total">
+            Total: R$ 0,00
+        </div>
+        
+        <button class="btn finalizar-compra" id="finalizar-compra">Finalizar Compra</button>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let carrinho = [];
+        
+        // Elementos do DOM
+        const carrinhoBtn = document.getElementById('carrinho-btn');
+        const carrinhoModal = document.getElementById('carrinho-modal');
+        const overlay = document.getElementById('overlay');
+        const fecharCarrinhoBtn = document.getElementById('fechar-carrinho');
+        const carrinhoItens = document.getElementById('carrinho-itens');
+        const carrinhoTotal = document.getElementById('carrinho-total');
+        const contadorCarrinho = document.getElementById('contador-carrinho');
+        const finalizarCompraBtn = document.getElementById('finalizar-compra');
+        const botoesAdicionar = document.querySelectorAll('.adicionar-carrinho');
+        
+        // Abrir carrinho
+        carrinhoBtn.addEventListener('click', () => {
+            carrinhoModal.style.display = 'block';
+            overlay.style.display = 'block';
+        });
+        
+        // Fechar carrinho
+        fecharCarrinhoBtn.addEventListener('click', fecharCarrinho);
+        overlay.addEventListener('click', fecharCarrinho);
+        
+        function fecharCarrinho() {
+            carrinhoModal.style.display = 'none';
+            overlay.style.display = 'none';
+        }
+        
+        // Adicionar produto ao carrinho
+        botoesAdicionar.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const id = botao.getAttribute('data-id');
+                const nome = botao.getAttribute('data-nome');
+                const preco = parseFloat(botao.getAttribute('data-preco'));
+                
+                // Verificar se o produto já está no carrinho
+                const produtoExistente = carrinho.find(item => item.id === id);
+                
+                if (produtoExistente) {
+                    produtoExistente.quantidade++;
+                } else {
+                    carrinho.push({
+                        id,
+                        nome,
+                        preco,
+                        quantidade: 1
+                    });
+                }
+                
+                atualizarCarrinho();
+                // Mostrar feedback visual
+                const originalText = botao.textContent;
+                botao.textContent = 'Adicionado ✓';
+                botao.style.backgroundColor = '#2e8b57';
+                setTimeout(() => {
+                    botao.textContent = originalText;
+                    botao.style.backgroundColor = '';
+                }, 1500);
+            });
+        });
+        
+        // Atualizar exibição do carrinho
+        function atualizarCarrinho() {
+            // Limpar itens do carrinho
+            carrinhoItens.innerHTML = '';
+            
+            // Calcular total
+            let total = 0;
+            
+            // Adicionar itens ao carrinho
+            carrinho.forEach(item => {
+                const itemTotal = item.preco * item.quantidade;
+                total += itemTotal;
+                
+                const divItem = document.createElement('div');
+                divItem.className = 'carrinho-item';
+                divItem.innerHTML = `
+                    <div class="carrinho-item-imagem">${item.nome.charAt(0)}</div>
+                    <div class="carrinho-item-info">
+                        <div>${item.nome}</div>
+                        <div>R$ ${item.preco.toFixed(2)}</div>
+                        <div class="carrinho-item-controles">
+                            <button class="quantidade-btn diminuir" data-id="${item.id}">-</button>
+                            <span class="quantidade">${item.quantidade}</span>
+                            <button class="quantidade-btn aumentar" data-id="${item.id}">+</button>
+                            <button class="remover-item" data-id="${item.id}">Remover</button>
+                        </div>
+                    </div>
+                `;
+                
+                carrinhoItens.appendChild(divItem);
+            });
+            
+            // Atualizar total
+            carrinhoTotal.textContent = `Total: R$ ${total.toFixed(2)}`;
+            
+            // Atualizar contador
+            const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+            contadorCarrinho.textContent = totalItens;
+            
+            // Adicionar event listeners aos botões de quantidade e remover
+            document.querySelectorAll('.diminuir').forEach(botao => {
+                botao.addEventListener('click', () => {
+                    const id = botao.getAttribute('data-id');
+                    alterarQuantidade(id, -1);
+                });
+            });
+            
+            document.querySelectorAll('.aumentar').forEach(botao => {
+                botao.addEventListener('click', () => {
+                    const id = botao.getAttribute('data-id');
+                    alterarQuantidade(id, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remover-item').forEach(botao => {
+                botao.addEventListener('click', () => {
+                    const id = botao.getAttribute('data-id');
+                    removerItem(id);
+                });
+            });
+        }
+        
+        // Alterar quantidade de um item
+        function alterarQuantidade(id, cambio) {
+            const item = carrinho.find(item => item.id === id);
+            
+            if (item) {
+                item.quantidade += cambio;
+                
+                if (item.quantidade <= 0) {
+                    removerItem(id);
+                } else {
+                    atualizarCarrinho();
+                }
+            }
+        }
+        
+        // Remover item do carrinho
+        function removerItem(id) {
+            carrinho = carrinho.filter(item => item.id !== id);
+            atualizarCarrinho();
+        }
+        
+        // Finalizar compra
+        finalizarCompraBtn.addEventListener('click', () => {
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            alert('Compra finalizada com sucesso! Obrigado por escolher produtos sustentáveis.');
+            carrinho = [];
+            atualizarCarrinho();
+            fecharCarrinho();
+        });
+        
+        // Inicializar carrinho
+        atualizarCarrinho();
+    </script>
+</body>
+</html>
